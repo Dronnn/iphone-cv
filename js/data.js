@@ -193,11 +193,11 @@
     reviews: {
       name: 'Reviews', bg: ['#f5c63a', '#c4780c'], meta: 'From colleagues, on LinkedIn', color: '#8a6100',
       glyph: line('<path d="M30 24h40a10 10 0 0 1 10 10v23a10 10 0 0 1-10 10H50L34 80V67h-4a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10ZM35 40h30M35 52h19"/>'),
-      // Quoted word for word. "…" at the end: the full text is on LinkedIn.
+      // Quoted word for word, do not edit.
       reviews: [
-        ['Hayk Kolozyan', 'Senior iOS/React Engineer at Grid Dynamics', 'Same team', 'I highly recommend Andrew Maier as a skilled iOS developer. He is a reliable, proactive, and talented professional with strong technical skills and a great team-oriented mindset. It’s a pleasure to work with him, and I’m confident he would be a valuable addition to any team.'],
-        ['Arshak Avagyan', 'Senior Mobile Software Engineer', 'Same team', 'I\'ve worked with Andrew Maier during one of the "Preezma" projects back in the day, during which he showed himself as a highly Skilled Mobile Engineer with Product mindset and good technical knowledge base. He was tackling high complexity issues like he was going for a light jogging, that\'s how easy it was for him. …'],
-        ['Vahan Grigoryan', 'iOS Developer', 'Worked together, different teams', 'I enjoyed working with Andrew on the iOS team at Prisma. He’s an experienced developer with strong technical skills and a solid understanding of iOS development. …'],
+        ["Arshak Avagyan", "Senior Mobile Software Engineer (Android / IOS) | Kotlin, KMP, CMP, Flutter |", "October 19, 2026, Arshak worked with Andrew on the same team", "I've worked with Andrew Maier during one of the \"Preezma\" projects back in the day, during which he showed himself as a highly Skilled Mobile Engineer with Product mindset and good technical knowledge base. He was tackling high complexity issues like he was going for a light jogging, that's how easy it was for him. He is highly recommended!"],
+        ["Vahan Grigoryan", "iOS Developer", "October 19, 2026, Vahan worked with Andrew but on different teams", "I enjoyed working with Andrew on the iOS team at Prisma. He’s an experienced developer with strong technical skills and a solid understanding of iOS development.\n\nAndrew is also a great teammate, always willing to share his knowledge, exchange ideas, and learn from others. I really appreciated his collaborative approach and would be happy to work with him again."],
+        ["Hayk Kolozyan", "Senior iOS/React Engineer в компании Grid Dynamics", "October 18, 2026, Hayk worked with Andrew on the same team", "I highly recommend Andrew Maier as a skilled iOS developer. He is a reliable, proactive, and talented professional with strong technical skills and a great team-oriented mindset. It’s a pleasure to work with him, and I’m confident he would be a valuable addition to any team."],
       ],
       links: [['Read on LinkedIn', 'https://www.linkedin.com/in/andreymayer/details/recommendations/']],
     },
