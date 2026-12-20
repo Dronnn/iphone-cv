@@ -191,7 +191,7 @@
     },
 
     reviews: {
-      name: 'Reviews', bg: ['#f5c63a', '#c4780c'], meta: 'From colleagues, on LinkedIn', color: '#8a6100',
+      name: 'Testimonials', bg: ['#f5c63a', '#c4780c'], meta: 'Recommendations from LinkedIn', color: '#8a6100',
       glyph: line('<path d="M30 24h40a10 10 0 0 1 10 10v23a10 10 0 0 1-10 10H50L34 80V67h-4a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10ZM35 40h30M35 52h19"/>'),
       // Quoted word for word, do not edit.
       reviews: [
