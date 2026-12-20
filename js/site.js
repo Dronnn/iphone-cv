@@ -141,6 +141,7 @@
     const time = `${now.getHours() % 12 || 12}:${String(now.getMinutes()).padStart(2, '0')}`;
     document.querySelectorAll('[data-time]').forEach((e) => { e.textContent = time; });
     document.querySelector('[data-date]').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    document.querySelector('[data-day]').textContent = date(now);
     document.querySelector('[data-yerevan]').textContent = `Yerevan ${clock(now, yerevan).replace(' ', '\u00a0')}`;
     const h = +now.toLocaleTimeString('en-GB', { ...yerevan, hour: '2-digit' }).slice(0, 2);
     // ?sky=dawn|day|dusk|night previews a wallpaper.
@@ -151,29 +152,33 @@
   tick();
 
   // ---------- Fit and tilt ----------
-  // ?device=duo|ipad starts with another device, ?fold=0.4 freezes the Duo halfway.
+  // ?device=duo|ipad starts with another device, ?fold=0.4 freezes the Duo halfway, ?turn=0.5 the iPad.
   const query = new URLSearchParams(location.search);
   const drawFold = window.Fold(screen);
-  const view = { device: 'iphone', open: 0, right: 0, center: 0, run: 0 };
-  const place = () => { phone.style.translate = view.device === 'iphone' ? '' : `${view.center - (view.device === 'duo' ? 237.75 * (1 - view.open) * view.z : 0)}px -${view.device === 'duo' ? 24 : 0}px`; };
-  const fit = () => {
-    const root = document.documentElement.style, intro = $('intro').style;
-    let z = framed.matches ? Math.min(1, (innerHeight - 48) / 888, (innerWidth - 48) / 435) : 1;
-    intro.cssText = '';
-    if (view.device !== 'iphone') {
-      // The text stays beside a big device only while the device keeps a readable size.
-      const [w, h] = view.device === 'duo' ? [980, 830] : [1250, 900];
-      const beside = 340 + 44, rail = 110, tall = Math.min(1.1, innerHeight / h);
-      const z1 = Math.min(tall, (innerWidth - beside - rail - 40) / w), withIntro = innerWidth >= 1080 && z1 >= 0.78;
-      z = withIntro ? z1 : Math.min(tall, (innerWidth - rail - 24) / w);
-      const left = Math.max(withIntro ? 40 : 14, (innerWidth - rail - (withIntro ? beside : 0) - w * z) / 2);
-      view.center = left + (withIntro ? beside : 0) + w * z / 2 - innerWidth / 2;
-      intro.cssText = withIntro ? `left:${left}px;right:auto;width:340px` : 'display:none';
-    }
-    view.z = z;
-    root.setProperty('--z', z);
+  const view = { device: 'iphone', open: 0, right: 0, center: 0, run: 0, portrait: false };
+  const place = () => { phone.style.translate = view.device === 'iphone' ? '' : `${view.center - (view.device === 'duo' ? 237.75 * (1 - view.open) * view.z : 0)}px -24px`; };
+  // Scale and position of a device in the window, and of the text beside it.
+  const measure = () => {
+    if (view.device === 'iphone') return { z: framed.matches ? Math.min(1, (innerHeight - 48) / 888, (innerWidth - 48) / 435) : 1, center: 0, half: 0, intro: '' };
+    const [w, h, tall] = view.device === 'duo' ? [980, 830, 669] : view.portrait ? [890, 1400, 1238] : [1250, 996, 878];
+    // The text stays only while the device keeps a readable size.
+    const beside = 340 + 44, rail = 110, most = Math.min(1.1, innerHeight / h);
+    const z1 = Math.min(most, (innerWidth - beside - rail - 40) / w), withIntro = innerWidth >= 1080 && z1 >= Math.min(0.78, most);
+    const z = withIntro ? z1 : Math.min(most, (innerWidth - rail - 24) / w);
+    const left = Math.max(withIntro ? 40 : 14, (innerWidth - rail - (withIntro ? beside : 0) - w * z) / 2);
+    return { z, center: left + (withIntro ? beside : 0) + w * z / 2 - innerWidth / 2, half: tall / 2, intro: withIntro ? `left:${left}px;right:auto;width:340px` : 'display:none' };
+  };
+  const apply = ({ z, center, half }) => {
+    Object.assign(view, { z, center });
+    document.documentElement.style.setProperty('--z', z);
     place();
-    $('unfold').style.cssText = `left:${innerWidth / 2 + view.center}px;top:${innerHeight / 2 - 24 + 669 / 2 * z + 34}px`;
+    $('action').style.cssText = `left:${innerWidth / 2 + center}px;top:${innerHeight / 2 - 24 + half * z + (view.device === 'duo' ? 34 : 22)}px`;
+  };
+  const fit = () => {
+    if (view.busy) return;
+    const m = measure();
+    $('intro').style.cssText = m.intro;
+    apply(m);
   };
   fit();
   addEventListener('resize', fit);
@@ -495,7 +500,7 @@
   document.addEventListener('keydown', (e) => {
     if (locked) {
       const note = document.activeElement.closest?.('[data-note]')?.dataset.note;
-      if (['Enter', ' ', 'ArrowUp', 'Escape'].includes(e.key) && !document.activeElement.closest?.('.intro, #side-key, #devices, #unfold')) {
+      if (['Enter', ' ', 'ArrowUp', 'Escape'].includes(e.key) && !document.activeElement.closest?.('.intro, #side-key, #devices, #action')) {
         e.preventDefault();
         unlock(note && e.key !== 'Escape' ? () => openById(note) : undefined);
       }
@@ -513,14 +518,14 @@
   };
   const setWide = (on) => {
     phone.toggleAttribute('data-wide', on);
-    phone.dataset.right = view.device === 'ipad' ? 1 : view.right;
+    phone.dataset.right = view.right;
     if (!on) goPage(view.right, false);
     markPage();
   };
   // The page in view stays where it is, the other one appears on the left.
   const fold = (to) => {
     cancelAnimationFrame(view.run);
-    $('unfold').textContent = to ? 'Fold' : 'Unfold';
+    $('action').textContent = to ? 'Fold' : 'Unfold';
     if (to && !wide()) { view.right = page(); setWide(true); }
     if (!to && sheet.dataset.side === 'left') closeSheet();
     const from = view.open, time = calm ? 1 : 1250 * Math.abs(to - from), start = performance.now();
@@ -535,15 +540,17 @@
   };
   const applyDevice = (name) => {
     cancelAnimationFrame(view.run);
-    const right = wide() ? +phone.dataset.right : page();
+    const right = wide() ? view.right : page();
     phone.style.transition = 'none';
-    Object.assign(view, { device: name, open: 0, target: 0, center: 0, right: view.device === 'ipad' ? 0 : right });
+    Object.assign(view, { device: name, open: 0, target: 0, center: 0, portrait: false, right });
     if (name === 'iphone') delete phone.dataset.device; else phone.dataset.device = name;
     screen.style.clipPath = '';
-    setWide(name === 'ipad');
+    phone.removeAttribute('data-portrait');
+    $('slab').style.transform = '';
+    setWide(false);
     if (name === 'duo') showFold(0);
-    $('unfold').hidden = name !== 'duo';
-    $('unfold').textContent = 'Unfold';
+    $('action').hidden = name === 'iphone';
+    $('action').textContent = name === 'ipad' ? 'Rotate' : 'Unfold';
     $('devices').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.device === name));
     tilt(0, 0);
     fit();
@@ -551,8 +558,69 @@
     phone.offsetWidth;
     phone.style.transition = '';
   };
+  // iPad: the body turns by a quarter, the picture stays upright and everything on it glides to its new place.
+  const turnParts = () => [...homeEl.querySelectorAll('.page.now :is(.tile, .page__head > *), .dock, .pager'), ...lock.children, ...document.querySelectorAll('.status > span, .wall__ararat')];
+  const middle = () => {
+    const s = screen.getBoundingClientRect(), k = s.width / screen.offsetWidth;
+    return turnParts().map((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width ? [(r.left + r.width / 2 - s.left - s.width / 2) / k, (r.top + r.height / 2 - s.top - s.height / 2) / k] : null;
+    });
+  };
+  const rotate = (freeze) => {
+    if (view.busy) return;
+    const now = page(), from = { z: view.z, center: view.center, half: view.portrait ? 619 : 439 }, hadIntro = $('intro').offsetWidth > 0;
+    [...pages.children].forEach((p, i) => p.classList.toggle('now', i === now));
+    const before = middle();
+    view.busy = true;
+    view.portrait = !view.portrait;
+    phone.style.transition = 'none';
+    phone.toggleAttribute('data-portrait', view.portrait);
+    phone.toggleAttribute('data-turning', true);
+    const to = measure(), after = middle(), intro = $('intro'), keep = to.intro !== 'display:none';
+    if (hadIntro || keep) {
+      const left = hadIntro ? intro.style.left : '';
+      if (keep) intro.style.cssText = to.intro;
+      const slide = keep && left ? { translate: `${parseFloat(left) - parseFloat(intro.style.left)}px 0` } : {};
+      if (!calm) intro.animate(hadIntro && keep ? [slide, { translate: '0 0' }] : keep ? [{ opacity: 0 }, { opacity: 0, offset: 0.7 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0, offset: 0.25 }, { opacity: 0 }], { duration: 900, easing: hadIntro && keep ? 'cubic-bezier(.65, 0, .35, 1)' : 'linear' });
+    }
+    const glides = turnParts().map((el, i) => before[i] && after[i] && el.animate(
+      [{ translate: `${before[i][0] - after[i][0]}px ${before[i][1] - after[i][1]}px` }, { translate: '0px 0px' }], { duration: 1000, fill: 'both' })).filter(Boolean);
+    glides.forEach((g) => g.pause());
+    const draw = (e) => {
+      const deg = 90 * (view.portrait ? e : 1 - e), a = deg * Math.PI / 180, mix = (k) => from[k] + (to[k] - from[k]) * e;
+      const dot = (x, y) => `${(screen.offsetWidth / 2 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(screen.offsetHeight / 2 + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`;
+      const w = 597, h = 417, r = 27, arc = (x, y) => `A${r} ${r} 0 0 1 ${dot(x, y)}`;
+      $('slab').style.transform = `rotate(${deg}deg)`;
+      screen.style.clipPath = `path("M${dot(r - w, -h)}L${dot(w - r, -h)}${arc(w, r - h)}L${dot(w, h - r)}${arc(w - r, h)}L${dot(r - w, h)}${arc(-w, h - r)}L${dot(-w, r - h)}${arc(r - w, -h)}Z")`;
+      // The picture lags behind the body a little and then levels out.
+      homeEl.style.rotate = `${(view.portrait ? 1 : -1) * 7 * Math.sin(Math.PI * e) * (1 - e)}deg`;
+      // At 45 degrees the body is taller than the window, so it steps back for a moment.
+      apply({ z: mix('z') * (1 - 0.19 * Math.sin(Math.PI * e)), center: mix('center'), half: mix('half') });
+      glides.forEach((g) => { g.currentTime = e * 1000; });
+    };
+    const done = () => {
+      glides.forEach((g) => g.cancel());
+      homeEl.style.rotate = screen.style.clipPath = '';
+      phone.removeAttribute('data-turning');
+      goPage(now, false);
+      view.busy = false;
+      fit();
+      phone.offsetWidth;
+      phone.style.transition = '';
+    };
+    if (freeze !== undefined) return draw(freeze);
+    const start = performance.now(), time = calm ? 1 : 900;
+    const step = (at) => {
+      const t = Math.min(1, Math.max(0, (at - start) / time));
+      draw(t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+      if (t < 1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  };
+  const act = () => (view.device === 'ipad' ? rotate() : fold(view.target ? 0 : 1));
   const setDevice = async (name) => {
-    if (name === view.device) { if (name === 'duo') fold(view.target ? 0 : 1); return; }
+    if (name === view.device) return act();
     if (view.busy) return;
     view.busy = true;
     const layers = !sheet.hidden || !layer().hidden;
@@ -560,16 +628,17 @@
     closeFolder();
     closeSheet();
     if (!calm) await phone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: layers ? 400 : 180, easing: 'ease-in', fill: 'forwards' }).finished;
+    view.busy = false;
     applyDevice(name);
     phone.getAnimations().forEach((a) => a.cancel());
     if (!calm) phone.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
-    view.busy = false;
   };
   $('devices').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setDevice(b.dataset.device); });
-  $('unfold').addEventListener('click', () => fold(view.target ? 0 : 1));
+  $('action').addEventListener('click', () => act());
   framed.addEventListener('change', () => { if (!framed.matches) applyDevice('iphone'); });
   if (framed.matches && ['duo', 'ipad'].includes(query.get('device'))) applyDevice(query.get('device'));
-  if (view.device === 'duo' && query.has('fold')) { setWide(true); showFold(+query.get('fold')); view.target = 1; $('unfold').textContent = 'Fold'; }
+  if (view.device === 'duo' && query.has('fold')) { setWide(true); showFold(+query.get('fold')); view.target = 1; $('action').textContent = 'Fold'; }
+  if (view.device === 'ipad' && query.has('turn')) { if (+query.get('turn') === 1 || !+query.get('turn')) { if (+query.get('turn')) { view.portrait = true; phone.toggleAttribute('data-portrait', true); $('slab').style.transform = 'rotate(90deg)'; fit(); } } else rotate(+query.get('turn')); }
 
   // A link such as /#mimodays opens that app right away.
   const linked = location.hash.slice(1);
