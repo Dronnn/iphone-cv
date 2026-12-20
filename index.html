@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/site.css">
 <script src="js/github.js" defer></script>
 <script src="js/data.js" defer></script>
+<script src="js/fold.js" defer></script>
 <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -108,6 +109,12 @@
       <button class="lock__open" id="unlock"><span>Swipe up to open</span><i></i></button>
     </div>
   </div>
+</div>
+<button class="unfold" id="unfold" hidden>Unfold</button>
+<div class="devices" id="devices" role="group" aria-label="Device">
+  <button data-device="iphone" aria-pressed="true"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="13" y="4" width="18" height="36" rx="5"/><path d="M20 8.5h4"/></svg>iPhone</button>
+  <button data-device="duo" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="26" rx="5"/><path d="M22 9v26"/></svg>Duo</button>
+  <button data-device="ipad" aria-pressed="false"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2.5" y="7" width="39" height="30" rx="4"/><path d="M19 33h6"/></svg>iPad</button>
 </div>
 <noscript><p class="noscript">This page needs JavaScript. The CV is at <a href="https://cv.mrmaier.com">cv.mrmaier.com</a>.</p></noscript>
 </body>

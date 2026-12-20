@@ -98,6 +98,7 @@
 
   // ---------- Pages ----------
   const dots = [...$('dots').children];
+  const wide = () => 'wide' in phone.dataset; // two panes: both pages are on screen
   const page = () => Math.round(pages.scrollLeft / pages.clientWidth);
   const goPage = (i, smooth = !calm) => pages.scrollTo({ left: i * pages.clientWidth, behavior: smooth ? 'smooth' : 'instant' });
   const markPage = () => dots.forEach((d, i) => d.toggleAttribute('aria-current', i === page()));
@@ -107,7 +108,7 @@
   // Fingers and trackpads scroll natively; a mouse drags.
   let grab = null;
   pages.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse' && !e.button) grab = { x: e.clientX, left: pages.scrollLeft, from: page(), moved: false };
+    if (e.pointerType === 'mouse' && !e.button && !wide()) grab = { x: e.clientX, left: pages.scrollLeft, from: page(), moved: false };
   });
   addEventListener('pointermove', (e) => {
     if (!grab) return;
@@ -150,13 +151,36 @@
   tick();
 
   // ---------- Fit and tilt ----------
-  const fit = () => document.documentElement.style.setProperty('--z', framed.matches ? Math.min(1, (innerHeight - 48) / 888, (innerWidth - 48) / 435) : 1);
+  // ?device=duo|ipad starts with another device, ?fold=0.4 freezes the Duo halfway.
+  const query = new URLSearchParams(location.search);
+  const drawFold = window.Fold(screen);
+  const view = { device: 'iphone', open: 0, right: 0, center: 0, run: 0 };
+  const place = () => { phone.style.translate = view.device === 'iphone' ? '' : `${view.center - (view.device === 'duo' ? 237.75 * (1 - view.open) * view.z : 0)}px -${view.device === 'duo' ? 24 : 0}px`; };
+  const fit = () => {
+    const root = document.documentElement.style, intro = $('intro').style;
+    let z = framed.matches ? Math.min(1, (innerHeight - 48) / 888, (innerWidth - 48) / 435) : 1;
+    intro.cssText = '';
+    if (view.device !== 'iphone') {
+      // The text stays beside a big device only while the device keeps a readable size.
+      const [w, h] = view.device === 'duo' ? [980, 830] : [1250, 900];
+      const beside = 340 + 44, rail = 110, tall = Math.min(1.1, innerHeight / h);
+      const z1 = Math.min(tall, (innerWidth - beside - rail - 40) / w), withIntro = innerWidth >= 1080 && z1 >= 0.78;
+      z = withIntro ? z1 : Math.min(tall, (innerWidth - rail - 24) / w);
+      const left = Math.max(withIntro ? 40 : 14, (innerWidth - rail - (withIntro ? beside : 0) - w * z) / 2);
+      view.center = left + (withIntro ? beside : 0) + w * z / 2 - innerWidth / 2;
+      intro.cssText = withIntro ? `left:${left}px;right:auto;width:340px` : 'display:none';
+    }
+    view.z = z;
+    root.setProperty('--z', z);
+    place();
+    $('unfold').style.cssText = `left:${innerWidth / 2 + view.center}px;top:${innerHeight / 2 - 24 + 669 / 2 * z + 34}px`;
+  };
   fit();
   addEventListener('resize', fit);
   const tilt = (x, y) => { phone.style.setProperty('--tx', x.toFixed(2)); phone.style.setProperty('--ty', y.toFixed(2)); };
   if (!calm && matchMedia('(hover: hover)').matches) {
     document.addEventListener('pointermove', (e) => {
-      const flat = !framed.matches || phone.contains(e.target) || !sheet.hidden || !layer().hidden;
+      const flat = !framed.matches || view.device !== 'iphone' || phone.contains(e.target) || !sheet.hidden || !layer().hidden;
       tilt(flat ? 0 : (e.clientX / innerWidth - 0.5) * 2, flat ? 0 : (e.clientY / innerHeight - 0.5) * 2);
     }, { passive: true });
     document.documentElement.addEventListener('mouseleave', () => tilt(0, 0));
@@ -203,10 +227,14 @@
 
   const openSheet = (id, opener) => {
     const a = apps[id];
+    if (state.art) state.art.style.visibility = '';
     history.replaceState(null, '', `#${id}`);
     sheet.getAnimations().forEach((x) => x.cancel());
     Object.assign(state, { opener, art: opener.querySelector('.icon, .widget'), closing: false });
     sheet.innerHTML = sheetHTML(a);
+    // With two panes the app opens across from its icon.
+    const at = local(opener);
+    sheet.dataset.side = wide() && homeEl.contains(opener) && at.x + at.w / 2 > screen.offsetWidth / 2 ? 'left' : 'right';
     sheet.style.setProperty('--app', a.color);
     sheet.style.transform = '';
     sheet.hidden = false;
@@ -319,6 +347,14 @@
   screen.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-open]');
     if (tile) return (apps[tile.dataset.open].folder ? openFolder : openSheet)(tile.dataset.open, tile);
+    if (e.target === scrim && wide() && !sheet.hidden && layer().hidden) {
+      // The other pane stays usable: a click on an icon there swaps the open app.
+      const next = [...homeEl.querySelectorAll('.tile')].find((t) => { const r = t.getBoundingClientRect(); return e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; });
+      if (next && next !== state.opener) {
+        if (next.href) return next.click();
+        if (!apps[next.dataset.open].folder) return openSheet(next.dataset.open, next);
+      }
+    }
     if (e.target === scrim || e.target === folder || e.target === search || e.target === $('search-list') || e.target.closest('.sheet__close')) return back();
     const copy = e.target.closest('[data-copy]');
     if (copy) {
@@ -459,7 +495,7 @@
   document.addEventListener('keydown', (e) => {
     if (locked) {
       const note = document.activeElement.closest?.('[data-note]')?.dataset.note;
-      if (['Enter', ' ', 'ArrowUp', 'Escape'].includes(e.key) && !document.activeElement.closest?.('.intro, #side-key')) {
+      if (['Enter', ' ', 'ArrowUp', 'Escape'].includes(e.key) && !document.activeElement.closest?.('.intro, #side-key, #devices, #unfold')) {
         e.preventDefault();
         unlock(note && e.key !== 'Escape' ? () => openById(note) : undefined);
       }
@@ -468,6 +504,72 @@
     else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') goPage(page() + (e.key === 'ArrowRight' ? 1 : -1));
     else if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); openSearch(); }
   });
+
+  // ---------- Devices ----------
+  const showFold = (e) => {
+    view.open = e;
+    drawFold(e);
+    place();
+  };
+  const setWide = (on) => {
+    phone.toggleAttribute('data-wide', on);
+    phone.dataset.right = view.device === 'ipad' ? 1 : view.right;
+    if (!on) goPage(view.right, false);
+    markPage();
+  };
+  // The page in view stays where it is, the other one appears on the left.
+  const fold = (to) => {
+    cancelAnimationFrame(view.run);
+    $('unfold').textContent = to ? 'Fold' : 'Unfold';
+    if (to && !wide()) { view.right = page(); setWide(true); }
+    if (!to && sheet.dataset.side === 'left') closeSheet();
+    const from = view.open, time = calm ? 1 : 1250 * Math.abs(to - from), start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / time));
+      showFold(from + (to - from) * (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2));
+      if (t < 1) view.run = requestAnimationFrame(step);
+      else if (!to) setWide(false);
+    };
+    view.run = requestAnimationFrame(step);
+    view.target = to;
+  };
+  const applyDevice = (name) => {
+    cancelAnimationFrame(view.run);
+    const right = wide() ? +phone.dataset.right : page();
+    phone.style.transition = 'none';
+    Object.assign(view, { device: name, open: 0, target: 0, center: 0, right: view.device === 'ipad' ? 0 : right });
+    if (name === 'iphone') delete phone.dataset.device; else phone.dataset.device = name;
+    screen.style.clipPath = '';
+    setWide(name === 'ipad');
+    if (name === 'duo') showFold(0);
+    $('unfold').hidden = name !== 'duo';
+    $('unfold').textContent = 'Unfold';
+    $('devices').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.device === name));
+    tilt(0, 0);
+    fit();
+    goPage(view.right, false);
+    phone.offsetWidth;
+    phone.style.transition = '';
+  };
+  const setDevice = async (name) => {
+    if (name === view.device) { if (name === 'duo') fold(view.target ? 0 : 1); return; }
+    if (view.busy) return;
+    view.busy = true;
+    const layers = !sheet.hidden || !layer().hidden;
+    if (!search.hidden) closeSearch();
+    closeFolder();
+    closeSheet();
+    if (!calm) await phone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: layers ? 400 : 180, easing: 'ease-in', fill: 'forwards' }).finished;
+    applyDevice(name);
+    phone.getAnimations().forEach((a) => a.cancel());
+    if (!calm) phone.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    view.busy = false;
+  };
+  $('devices').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setDevice(b.dataset.device); });
+  $('unfold').addEventListener('click', () => fold(view.target ? 0 : 1));
+  framed.addEventListener('change', () => { if (!framed.matches) applyDevice('iphone'); });
+  if (framed.matches && ['duo', 'ipad'].includes(query.get('device'))) applyDevice(query.get('device'));
+  if (view.device === 'duo' && query.has('fold')) { setWide(true); showFold(+query.get('fold')); view.target = 1; $('unfold').textContent = 'Fold'; }
 
   // A link such as /#mimodays opens that app right away.
   const linked = location.hash.slice(1);

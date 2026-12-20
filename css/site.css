@@ -23,10 +23,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Wallpaper follows the time of day in Yerevan */
-:root { --sky: linear-gradient(#0c1330, #1d2c58 45%, #46507f 72%, #7b6a8c); --far: #2c3560; --snow: #c3cdea; --near: #0e1533; --edge: #7784ad; }
-[data-sky="dawn"] { --sky: linear-gradient(#27407a, #6d76ab 42%, #d79a94 68%, #f4c08f); --far: #5c5f92; --snow: #ffe3d3; --near: #2a3160; --edge: #b59a92; }
-[data-sky="day"] { --sky: linear-gradient(#155a9c, #3884c2 45%, #7db4da 75%, #b4d5e6); --far: #4d7ea8; --snow: #f5fafd; --near: #21506f; --edge: #8fa9bb; }
-[data-sky="dusk"] { --sky: linear-gradient(#2a1f4e, #6b3763 42%, #c8604f 68%, #f0a04f); --far: #593458; --snow: #f6c3a4; --near: #27183a; --edge: #b08069; }
+:root { --top: #0c1330; --sky: linear-gradient(#0c1330, #1d2c58 45%, #46507f 72%, #7b6a8c); --far: #2c3560; --snow: #c3cdea; --near: #0e1533; --edge: #7784ad; }
+[data-sky="dawn"] { --top: #27407a; --sky: linear-gradient(#27407a, #6d76ab 42%, #d79a94 68%, #f4c08f); --far: #5c5f92; --snow: #ffe3d3; --near: #2a3160; --edge: #b59a92; }
+[data-sky="day"] { --top: #155a9c; --sky: linear-gradient(#155a9c, #3884c2 45%, #7db4da 75%, #b4d5e6); --far: #4d7ea8; --snow: #f5fafd; --near: #21506f; --edge: #8fa9bb; }
+[data-sky="dusk"] { --top: #2a1f4e; --sky: linear-gradient(#2a1f4e, #6b3763 42%, #c8604f 68%, #f0a04f); --far: #593458; --snow: #f6c3a4; --near: #27183a; --edge: #b08069; }
 
 html, body { height: 100%; }
 body {
@@ -249,6 +249,79 @@ body:not(.unlocked) :is(.status__time, .home) { opacity: 0; }
 .lock__open { padding: 8px 40px 0; font-size: 13px; font-weight: 500; }
 .lock__open span { opacity: .85; }
 .lock__open i { display: block; width: 136px; height: 5px; margin: 10px auto 0; border-radius: 3px; background: #fff; }
+
+/* Devices. The plain iPhone needs no rules of its own; data-wide means two panes side by side. */
+.devices, .unfold { position: fixed; z-index: 10; }
+.devices { right: 24px; top: 50%; display: grid; gap: 6px; transform: translateY(-50%); }
+.devices button { display: grid; justify-items: center; gap: 2px; width: 68px; padding: 8px 0 9px; border-radius: 18px; color: var(--muted); font-size: 12px; line-height: 15px; font-weight: 600; transition: background .2s, color .2s; }
+.devices svg { width: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.devices button:hover { color: #fff; }
+.devices [aria-pressed="true"] { background: rgba(255, 255, 255, .12); color: #fff; }
+.unfold { padding: 10px 24px; border-radius: 21px; background: rgba(255, 255, 255, .13); font-weight: 600; transform: translate(-50%, 0); transition: background .2s; }
+.unfold:hover { background: rgba(255, 255, 255, .2); }
+.fold, .fold-blur { display: none; }
+
+.phone:is([data-device="duo"], [data-device="ipad"]) { width: var(--pw); height: var(--ph); margin: calc(var(--ph) / -2) 0 0 calc(var(--pw) / -2); }
+[data-wide] .pages { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+[data-wide] .page { grid-row: 1; }
+[data-wide][data-right="0"] .page:first-child { grid-column: 2; }
+[data-wide][data-right="0"] .page:last-child { grid-column: 1; }
+[data-wide] .pager__dots { display: none; }
+[data-wide] .sheet { left: calc(var(--pane) + 8px); }
+[data-wide] .sheet[data-side="left"] { left: 8px; right: calc(var(--pane) + 8px); }
+[data-wide] .scrim { background: rgba(5, 7, 14, .28); }
+
+/* iPad: 11 inch, landscape */
+.phone[data-device="ipad"] { --pane: 597px; --icon: 70px; --pw: 1238px; --ph: 878px; padding: 22px; border-radius: 48px; }
+[data-device="ipad"] .phone__key, [data-device="ipad"] .status__island { display: none; }
+[data-device="ipad"] .screen { border-radius: 27px; }
+[data-device="ipad"] .status { padding: 0 26px; height: 40px; grid-template-columns: 1fr 1fr; }
+[data-device="ipad"] .page { padding: 58px 52px 0; }
+[data-device="ipad"] .grid { grid-template-columns: repeat(5, var(--icon)); row-gap: 20px; }
+[data-device="ipad"] .tile--widget { grid-row: span 2; }
+[data-device="ipad"] .dock { width: 380px; margin: 0 auto; }
+[data-device="ipad"] :is(.folder, .search, .lock) { left: calc(50% - 215px); right: calc(50% - 215px); }
+
+/* iPhone Duo: the screen is always the inner display, fold.js shows the part you can see */
+.phone[data-device="duo"] { --pane: 475.5px; --pw: 951px; --ph: 669px; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+[data-device="duo"] .fold { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fold__rim { fill: var(--edge); }
+.fold__edge { fill: color-mix(in srgb, var(--edge), #000 35%); }
+.fold__bezel { fill: #050506; }
+[data-device="duo"] .phone__key:not(.phone__key--side) { display: none; }
+[data-device="duo"] .phone__key--side { right: -17px; top: 110px; height: 70px; }
+[data-device="duo"] .screen { overflow: visible; border-radius: 0; }
+[data-device="duo"] .wall { transform: scaleX(var(--wall, .5)); transform-origin: 100% 50%; }
+[data-device="duo"] .wall::before, [data-device="duo"] .wall::after { content: ""; position: absolute; left: 0; right: 0; height: 130px; }
+[data-device="duo"] .wall::before { bottom: 100%; background: var(--top); }
+[data-device="duo"] .wall::after { top: 100%; background: var(--near); }
+[data-device="duo"] .scrim { inset: -130px; }
+[data-device="duo"] .home { left: var(--pane); padding: 0; }
+[data-device="duo"][data-wide] .home { left: 0; }
+[data-device="duo"] .page { padding: 46px 92px 0 22px; }
+[data-device="duo"][data-wide][data-right="0"] .page:last-child, [data-device="duo"][data-wide][data-right="1"] .page:first-child { padding-inline: 57px; }
+[data-device="duo"] .grid { row-gap: 15px; padding-bottom: 8px; }
+[data-device="duo"] .page__head + .grid { row-gap: 9px; }
+[data-device="duo"] .pager { position: absolute; right: 92px; bottom: 6px; width: 361px; padding: 0; }
+[data-device="duo"] .pager__search { position: absolute; right: -75px; bottom: 16px; width: 50px; height: 50px; padding: 0; justify-content: center; border-radius: 50%; font-size: 0; }
+[data-device="duo"] .pager__search svg { width: 19px; height: 19px; }
+[data-device="duo"] .dock { position: absolute; right: 10px; top: 238px; flex-direction: column; gap: 14px; margin: 0; padding: 11px; border-radius: 30px; --icon: 46px; }
+[data-device="duo"] .status { left: auto; top: 22px; width: 84px; height: auto; padding: 0; display: grid; grid-template-columns: 1fr; justify-items: center; gap: 12px; }
+[data-device="duo"] .status__island { order: -1; width: 24px; height: 24px; }
+[data-device="duo"] .status__icons b { display: none; }
+[data-device="duo"] :is(.folder, .search, .lock) { translate: var(--shift, 0); }
+[data-device="duo"] .folder { left: calc(var(--pane) + 62px); right: 62px; }
+[data-device="duo"] .search { left: calc(var(--pane) + 18px); right: 18px; top: 30px; }
+[data-device="duo"] .lock { left: var(--pane); padding: 56px 22px 10px; }
+[data-device="duo"] .sheet { left: calc(var(--pane) + 8px); max-height: calc(100% - 34px); }
+/* the clock and the camera stay on top of an app in the right half */
+[data-device="duo"] .sheet[data-side="right"] .sheet__close { right: 88px; }
+[data-device="duo"] .sheet[data-side="right"] .sheet__top { padding-right: 130px; }
+[data-device="duo"] .fold-blur { display: block; position: absolute; z-index: 8; top: -130px; bottom: -130px; width: var(--pane); pointer-events: none; }
+.fold-blur--left { left: 0; --to-edge: left; }
+.fold-blur--right { right: 0; --to-edge: right; }
+.fold-blur i { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to var(--to-edge), transparent var(--from), #000 var(--to)); mask-image: linear-gradient(to var(--to-edge), transparent var(--from), #000 var(--to)); }
+@media (max-width: 759px), (max-height: 559px) { .devices { display: none; } }
 
 /* Phones: the site is the home screen, no frame around it */
 @media (max-width: 599px), (max-height: 559px) {
