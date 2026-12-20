@@ -315,8 +315,8 @@ body:not(.unlocked) :is(.status__time, .status__date, .home) { opacity: 0; }
 [data-device="ipad"] .sheet { left: calc(50% - 290px); right: calc(50% - 290px); top: 0; bottom: 0; height: fit-content; max-height: calc(100% - 130px); margin: auto; }
 [data-turning] .screen { overflow: visible; }
 [data-turning] :is(.pages, .page) { overflow: visible; }
-[data-turning] .page:not(.now) { display: none; }
-[data-turning] .tile { animation: none; }
+/* not display: none, or its icons would play their entrance again */
+[data-turning] .page:not(.now) { position: absolute; visibility: hidden; }
 body:has([data-turning]) .action { opacity: 0; }
 
 /* iPhone Duo: the screen is always the inner display, fold.js shows the part you can see */
