@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Andreas Maier - iOS Engineer</title>
+<meta name="description" content="Andreas Maier, Senior iOS Engineer with 13+ years of experience. Own apps, client work and CV on an iPhone home screen.">
+<meta name="author" content="Andrew Maier">
+<link rel="canonical" href="https://cv2.mrmaier.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cv2.mrmaier.com/">
+<meta property="og:title" content="Andreas Maier - iOS Engineer">
+<meta property="og:description" content="Own apps, client work and CV on an iPhone home screen.">
+<meta property="og:image" content="https://cv2.mrmaier.com/images/avatar.jpg">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="images/avatar.jpg">
+<link rel="apple-touch-icon" href="images/avatar.jpg">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/github.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/site.js" defer></script>
+</head>
+<body>
+<aside class="intro" id="intro">
+  <p class="intro__name">Andreas Maier</p>
+  <p class="intro__role">Senior iOS Engineer · Yerevan, Armenia</p>
+  <p class="status-pill">Open to work</p>
+  <p class="intro__text">13+ years of iOS in banking, telecom, AR and education. Five own apps in the App Store. Swipe the phone up and look around.</p>
+  <p class="intro__links"><a class="intro__main" href="mailto:hello@mrmaier.com">Write to me</a><a href="https://cv.mrmaier.com/cv-full.html" target="_blank" rel="noopener">Full CV</a><a href="https://cv.mrmaier.com/" target="_blank" rel="noopener">Classic CV</a></p>
+  <p class="intro__social"><a href="https://github.com/Dronnn" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/andreymayer/" target="_blank" rel="noopener">LinkedIn</a><a href="https://t.me/AndreasRobertMaier" target="_blank" rel="noopener">Telegram</a><a href="https://x.com/dddronnn" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/dddronnn" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/dronnn/" target="_blank" rel="noopener">Instagram</a><a href="https://www.threads.com/@dronnn" target="_blank" rel="noopener">Threads</a></p>
+</aside>
+
+<div class="phone" id="phone">
+  <i class="phone__key phone__key--action"></i><i class="phone__key phone__key--up"></i><i class="phone__key phone__key--down"></i><button class="phone__key phone__key--side" id="side-key" aria-label="Lock the phone"></button>
+
+  <div class="screen" id="screen">
+    <div class="wall" aria-hidden="true">
+      <svg class="wall__ararat" viewBox="0 0 400 200" preserveAspectRatio="none">
+        <g transform="matrix(-1 0 0 1 400 0)">
+          <path class="wall__far" d="M0 128 40 112 84 118 128 84 160 62 182 40 200 28 214 30 232 46 258 74 282 92 300 84 318 64 330 56 344 66 366 92 400 112V200H0Z"/>
+          <path class="wall__snow" d="M160 62 182 40 200 28 214 30 232 46 246 61 234 58 226 68 214 56 204 70 194 58 182 70 174 60ZM310 73 318 64 330 56 344 66 349 72 340 70 332 78 324 69Z"/>
+        </g>
+        <path class="wall__near" d="M0 156 60 142 120 152 190 136 260 150 330 138 400 152V200H0Z"/>
+      </svg>
+    </div>
+
+    <div class="status" aria-hidden="true">
+      <span class="status__time" data-time></span>
+      <span class="status__island"></span>
+      <span class="status__icons">
+        <svg viewBox="0 0 18 12" width="18" height="12"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg>
+        <b>5G</b>
+        <svg viewBox="0 0 27 12" width="27" height="12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="20" height="8" rx="2.2"/><path d="M25 4v4c.8-.3 1.3-1.1 1.3-2S25.8 4.3 25 4Z" opacity=".45"/></svg>
+      </span>
+    </div>
+
+    <main class="home" id="home">
+      <h1 class="sr-only">Andreas Maier, Senior iOS Engineer</h1>
+      <div class="pages" id="pages">
+      <section class="page" aria-label="About me and my apps"><div class="grid" id="grid">
+        <button class="tile tile--widget" data-open="about" aria-label="About Andreas Maier">
+          <span class="widget widget--about">
+            <img src="images/avatar.jpg" alt="" width="54" height="54">
+            <span class="widget__name">Andreas Maier</span>
+            <span class="widget__sub">Senior iOS Engineer</span>
+            <span class="widget__foot"><i></i>Open to work</span>
+            <span class="widget__clock" data-yerevan>Yerevan</span>
+          </span>
+          <span class="tile__label">About me</span>
+        </button>
+        <button class="tile tile--widget" data-open="github" aria-label="GitHub activity">
+          <span class="widget widget--github">
+            <span class="widget__total" id="gh-total"></span>
+            <span class="widget__sub">contributions in a year</span>
+            <svg class="heat" id="gh-mini" aria-hidden="true"></svg>
+          </span>
+          <span class="tile__label">GitHub</span>
+        </button>
+      </div></section>
+      <section class="page" aria-labelledby="projects-title">
+        <div class="page__head"><h2 class="page__title" id="projects-title">Projects on GitHub</h2><a href="https://github.com/Dronnn?tab=repositories" target="_blank" rel="noopener">See all</a></div>
+        <div class="grid" id="projects"></div>
+      </section>
+      </div>
+      <div class="pager">
+        <div class="pager__dots" id="dots"><button aria-label="Page 1: about me and my apps"></button><button aria-label="Page 2: projects on GitHub"></button></div>
+        <button class="pager__search" id="search-open"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5"/><path d="m10 10 4 4"/></svg>Search</button>
+      </div>
+      <nav class="dock glass" id="dock" aria-label="Contacts"></nav>
+    </main>
+
+    <div class="scrim" id="scrim"></div>
+    <div class="folder" id="folder" role="dialog" aria-modal="true" aria-labelledby="folder-name" hidden>
+      <h2 id="folder-name" tabindex="-1"></h2>
+      <div class="folder__box glass" id="folder-box"></div>
+    </div>
+    <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search" hidden>
+      <input class="search__field" id="search-field" type="search" placeholder="Apps, projects, skills" aria-label="Search apps, projects and skills" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      <div class="search__list" id="search-list"></div>
+    </div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></div>
+
+    <div class="lock" id="lock" role="region" aria-label="Lock screen">
+      <svg class="lock__icon" viewBox="0 0 16 20" width="15" height="19" aria-hidden="true"><path d="M4.5 9V6.2a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="2" y="9" width="12" height="9.5" rx="2.8" fill="currentColor"/></svg>
+      <p class="lock__date" data-date></p>
+      <p class="lock__time" data-time></p>
+      <div class="lock__list" id="notifications"></div>
+      <button class="lock__open" id="unlock"><span>Swipe up to open</span><i></i></button>
+    </div>
+  </div>
+</div>
+<noscript><p class="noscript">This page needs JavaScript. The CV is at <a href="https://cv.mrmaier.com">cv.mrmaier.com</a>.</p></noscript>
+</body>
+</html>
