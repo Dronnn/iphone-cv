@@ -190,13 +190,24 @@
         ['Lebenslauf auf Deutsch', 'https://cv.mrmaier.com/cv-full-de.html'], ['Резюме на русском', 'https://cv.mrmaier.com/cv-full-ru.html']],
     },
 
+    reviews: {
+      name: 'Reviews', bg: ['#f5c63a', '#c4780c'], meta: 'From colleagues, on LinkedIn', color: '#8a6100',
+      glyph: line('<path d="M30 24h40a10 10 0 0 1 10 10v23a10 10 0 0 1-10 10H50L34 80V67h-4a10 10 0 0 1-10-10V34a10 10 0 0 1 10-10ZM35 40h30M35 52h19"/>'),
+      // Quoted word for word. "…" at the end: the full text is on LinkedIn.
+      reviews: [
+        ['Hayk Kolozyan', 'Senior iOS/React Engineer at Grid Dynamics', 'Same team', 'I highly recommend Andrew Maier as a skilled iOS developer. He is a reliable, proactive, and talented professional with strong technical skills and a great team-oriented mindset. It’s a pleasure to work with him, and I’m confident he would be a valuable addition to any team.'],
+        ['Arshak Avagyan', 'Senior Mobile Software Engineer', 'Same team', 'I\'ve worked with Andrew Maier during one of the "Preezma" projects back in the day, during which he showed himself as a highly Skilled Mobile Engineer with Product mindset and good technical knowledge base. He was tackling high complexity issues like he was going for a light jogging, that\'s how easy it was for him. …'],
+        ['Vahan Grigoryan', 'iOS Developer', 'Worked together, different teams', 'I enjoyed working with Andrew on the iOS team at Prisma. He’s an experienced developer with strong technical skills and a solid understanding of iOS development. …'],
+      ],
+      links: [['Read on LinkedIn', 'https://www.linkedin.com/in/andreymayer/details/recommendations/']],
+    },
+
     // Widgets and dock
     about: {
       name: 'Andreas Maier', meta: 'Senior iOS Engineer · Yerevan, Armenia', color: '#2360bd', icon: 'images/avatar.jpg', round: true, status: 'Open to work',
       text: 'Senior iOS Engineer with 13+ years building production apps across fintech, telecom, AR and edtech. Shipped apps used by millions of people every day at Alfabank, Megafon and Yandex. I care about clean architecture, mentoring and polished interfaces.',
       tags: [['Spoken languages', 'English B2–C1, German A2–B1, Armenian elementary, Russian native']],
-      links: [['Full CV', 'https://cv.mrmaier.com/cv-full.html'], ['Short CV', 'https://cv.mrmaier.com/cv-short.html'], ['CV website', 'https://cv.mrmaier.com'],
-        ['Recommendations on LinkedIn', 'https://www.linkedin.com/in/andreymayer/details/recommendations/']],
+      links: [['Full CV', 'https://cv.mrmaier.com/cv-full.html'], ['Short CV', 'https://cv.mrmaier.com/cv-short.html'], ['CV website', 'https://cv.mrmaier.com']],
     },
     github: {
       name: 'GitHub', meta: '@Dronnn', color: '#1f7a3d', bg: ['#2d333b', '#0d1117'],
@@ -330,7 +341,7 @@
       'Command-line client for the T-Invest API with predictable JSON output.'),
 
     // Folders
-    work: { name: 'More work', folder: ['mirror', 'weather', 'finadvisor', 'teletv'] },
+    work: { name: 'More work', folder: ['megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
     social: { name: 'Social', folder: ['linkedin', 'telegram', 'x', 'facebook', 'instagram', 'threads', 'github', 'mail', 'call'] },
     web: { name: 'Websites', folder: ['lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
   };
@@ -341,7 +352,7 @@
       'experience', 'skills', 'education', 'cv',
       'mimodays', 'emotionalcam', 'flipabulary', 'textstufe',
       'numbersystems', 'offlineday', 'cocoonweaver', 'alfabank',
-      'megafon', 'work', 'web', 'social',
+      'reviews', 'work', 'web', 'social',
     ],
     projects: [
       'hayreader', 'notchprompter', 'simulatorcam', 'notchactions',

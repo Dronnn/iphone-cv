@@ -191,6 +191,11 @@ body:not(.unlocked) :is(.status__time, .home) { opacity: 0; }
 .shots { display: flex; gap: 10px; margin-inline: -22px; padding-inline: 22px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 22px; scrollbar-width: none; }
 .shots::-webkit-scrollbar { display: none; }
 .shots img { flex: none; height: 300px; width: 138px; object-fit: cover; border-radius: 16px; background: rgba(255, 255, 255, .06); scroll-snap-align: start; }
+.reviews li + li { margin-top: 10px; }
+.reviews li { padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, .07); }
+.reviews blockquote { margin: 0; }
+.reviews p { margin-top: 10px; font-size: 13px; line-height: 17px; color: var(--muted); }
+.reviews b { color: #fff; font-size: 14.5px; line-height: 19px; }
 .jobs li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .jobs h3 { font-size: 16px; line-height: 20px; font-weight: 650; }
 .jobs .when { font-size: 12.5px; color: var(--muted); }

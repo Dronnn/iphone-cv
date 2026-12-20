@@ -71,6 +71,7 @@
         ${part(a.shots, (s) => `<div class="shots" tabindex="0" aria-label="Screenshots">${s.map((src, i) => `<img src="${src}" alt="${a.name}, screenshot ${i + 1}" draggable="false">`).join('')}</div>`)}
         ${part(a.points, (p) => `<ul class="points">${p.map((t) => `<li>${t}</li>`).join('')}</ul>`)}
         ${part(a.jobs, (j) => `<ul class="jobs">${j.map(([co, role, when, what]) => `<li><h3>${co}</h3><p>${role}</p><p class="when">${when}</p>${what ? `<p>${what}</p>` : ''}</li>`).join('')}</ul>`)}
+        ${part(a.reviews, (r) => `<ul class="reviews">${r.map(([who, role, how, text]) => `<li><blockquote>${text}</blockquote><p><b>${who}</b><br>${role}<br>${how}</p></li>`).join('')}</ul>`)}
         ${part(a.tags, (t) => `<dl class="tags">${t.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
         ${part(a.compose, (c) => `<form class="mail" data-mail="${a.mail}">
           <fieldset><legend>What is it about?</legend><div class="chips">${c.map((t, i) => `<label class="chip"><input type="radio" name="topic" value="${t}"${i ? '' : ' checked'}>${t}</label>`).join('')}</div></fieldset>
@@ -273,7 +274,7 @@
   // Everything that opens or links somewhere, in home screen order.
   const index = [...new Set(['about', ...home, ...window.SITE.projects, ...dock].flatMap((id) => apps[id].folder || [id]))].map((id) => {
     const a = apps[id];
-    const rest = [a.meta, a.text, a.points, a.tags, a.jobs, a.compose].flat(3).filter(Boolean).join(' ').toLowerCase();
+    const rest = [a.meta, a.text, a.points, a.tags, a.jobs, a.reviews, a.compose].flat(3).filter(Boolean).join(' ').toLowerCase();
     return { id, name: `${a.name} ${a.label || ''}`.toLowerCase(), rest };
   });
   const find = () => {
