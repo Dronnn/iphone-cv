@@ -101,6 +101,12 @@
     },
 
     // Websites
+    tutorframe: {
+      name: 'TutorFrame', icon: 'images/apps/tutorframe.png', meta: 'Own web service · 18 languages', color: '#0f766e',
+      text: 'A CRM for private tutors: schedule, homework, payments and a separate account for every family.',
+      points: ['Weekly series, cancellations and online booking', 'Charges, payments and debts in one journal', 'Parents and students see only what the tutor allows'],
+      links: [['Open tutorframe.net', 'https://tutorframe.net/']],
+    },
     lesenberg: {
       name: 'Lesenberg', bg: ['#e0a84a', '#9a5a1c'], meta: 'Website · EN, RU', color: '#93581d',
       glyph: line('<path d="M50 34c-8-7-19-8-29-7v42c10-1 21 0 29 7 8-7 19-8 29-7V27c-10-1-21 0-29 7ZM50 34v42"/>'),
@@ -343,7 +349,7 @@
     // Folders
     work: { name: 'More work', folder: ['megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
     social: { name: 'Social', folder: ['linkedin', 'telegram', 'x', 'facebook', 'instagram', 'threads', 'github', 'mail', 'call'] },
-    web: { name: 'Websites', folder: ['lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
+    web: { name: 'Websites', folder: ['tutorframe', 'lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
   };
 
   window.SITE = {
