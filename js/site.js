@@ -20,7 +20,6 @@
       ? `<a class="tile" href="${a.url}" target="_blank" rel="noopener">${inner}</a>`
       : `<button class="tile" data-open="${id}" aria-label="${a.name}">${inner}</button>`;
   };
-  const store = window.Store(sheet, iconHTML);
   const heatmap = (weeks) => {
     const { levels, from } = window.GITHUB;
     const pad = new Date(from + 'T00:00:00Z').getUTCDay();
@@ -59,6 +58,10 @@
       <div class="links"><button value="mail">Send by email</button><button value="telegram">Send in Telegram</button></div></form>`;
   };
   const callNote = (slot) => (clock(slot) === clock(slot, yerevan) ? '' : `In Yerevan: ${date(slot, yerevan)}, ${clock(slot, yerevan)}`);
+  const siteHTML = (a) => `
+    <button class="sheet__close" aria-label="Close">×</button>
+    <div class="sheet__top"><h2 class="sr-only" id="sheet-title" tabindex="-1">${a.name}</h2><a href="${a.site}" target="_blank" rel="noopener">${new URL(a.site).host}</a></div>
+    <iframe src="${a.site}" title="${a.name}"></iframe>`;
   const sheetHTML = (a) => {
     const part = (v, html) => (v && v.length ? html(v) : '');
     const year = a.heatmap && heatmap(53);
@@ -237,9 +240,8 @@
     history.replaceState(null, '', `#${id}`);
     sheet.getAnimations().forEach((x) => x.cancel());
     Object.assign(state, { opener, art: opener.querySelector('.icon, .widget'), closing: false });
-    sheet.classList.toggle('store', id === 'store');
-    sheet.innerHTML = id === 'store' ? store.html() : sheetHTML(a);
-    if (id === 'store') store.start();
+    sheet.classList.toggle('browser', !!a.site);
+    sheet.innerHTML = a.site ? siteHTML(a) : sheetHTML(a);
     // With two panes the app opens across from its icon.
     const at = local(opener);
     sheet.dataset.side = wide() && homeEl.contains(opener) && at.x + at.w / 2 > screen.offsetWidth / 2 ? 'left' : 'right';

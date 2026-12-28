@@ -52,35 +52,10 @@
       links: [['View on the App Store', store(6830735488)], ['Use it in the browser', 'https://numbers.mrmaier.com/'], ['Source on GitHub', 'https://github.com/Dronnn/numberConverter']],
     },
 
-    // The store: an App Store look-alike, drawn by js/store.js. Items with `id` take the rest from the app above.
+    // `site` opens a live website inside the phone.
     store: {
       name: 'Andrew’s Store', label: 'My Store', icon: 'images/apps/store.svg', meta: 'My apps for iPhone, iPad and Mac', color: '#0a84ff',
-      text: 'NotchPrompter, AI Usage Monitor, mdPreviewMini',
       site: 'https://store.mrmaier.com/',
-      ios: [
-        { id: 'mimodays', tagline: 'A private photo and video diary', category: 'Lifestyle', works: 'iPhone, iPad', requires: 'iOS 18' },
-        { id: 'emotionalcam', tagline: 'A camera for video greetings', category: 'Photo and Video', works: 'iPhone', requires: 'iOS 18' },
-        { id: 'flipabulary', tagline: 'An offline vocabulary notebook', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 18' },
-        { id: 'textstufe', tagline: 'How hard is this German text?', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 17' },
-        { id: 'numbersystems', tagline: 'Convert and calculate in any base', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 18' },
-      ],
-      mac: [
-        {
-          id: 'notchprompter', tagline: 'Your script, right next to the camera', category: 'Video', works: 'Mac', requires: 'macOS 14',
-          text: 'A teleprompter that lives in and around the MacBook notch. You read your script and keep natural eye contact with the lens: in recordings, meetings, demos and lectures. Scripts stay on your Mac.',
-          points: ['Follows your voice: scrolls while you speak, waits when you pause', 'Fixed-speed scrolling with countdown and hover to pause', 'Global hotkeys that work from any app', 'Works on Macs without a notch too'],
-        },
-        {
-          id: 'ai-usage-monitor', name: 'AI Usage Monitor', icon: 'images/apps/ai-usage-monitor.png', tagline: 'See what is left of your AI plans', category: 'Developer Tools', works: 'Mac', requires: 'macOS 15',
-          text: 'A menu bar app that shows how much of your AI subscriptions is left and when each limit resets. It supports Codex, Claude Code, Grok Build and OpenCode Go, with several accounts for each.',
-          points: ['All limits in one window, with exact reset times', 'Desktop widgets in four sizes', 'Usage history for every account', 'No server and no analytics'],
-        },
-        {
-          id: 'mdpreviewmini', name: 'mdPreviewMini', icon: 'images/apps/mdpreviewmini.svg', tagline: 'A tiny Markdown viewer and editor', category: 'Productivity', works: 'Mac', requires: 'macOS 27.3',
-          text: 'Opens a Markdown file, shows it formatted, and gets out of the way. Press Command-E to edit the same text in place. Changes are saved as you type.',
-          points: ['One window, one text, two modes', 'Tables, task lists, quotes and code', 'Saves by itself, without dialogs', 'Reloads when another app changes the file'],
-        },
-      ],
     },
 
     // Client work
