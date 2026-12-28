@@ -12,6 +12,7 @@ Unlock it, open the apps, swipe to the second page for my public projects.
 - On a phone the frame disappears and the site fills the screen
 - The sky behind Mount Ararat follows the time in Yerevan
 - Links such as `/#mimodays` open an app right away
+- `js/store.js` is My Store, an App Store look-alike with my apps; `/#store` opens it
 
 ## Run
 

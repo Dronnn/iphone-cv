@@ -49,7 +49,38 @@
       text: 'Numeral systems on iPhone and iPad: convert between any bases from 2 to 36, calculate across bases and practice with quizzes.',
       points: ['Fractions, negatives and two’s complement', 'Operands in different bases', 'Eight quiz categories', 'Open source'],
       shots: shots('numbersystems', 4),
-      links: [['View on the App Store', store(6830735488)], ['Source on GitHub', 'https://github.com/Dronnn/numberConverter']],
+      links: [['View on the App Store', store(6830735488)], ['Use it in the browser', 'https://numbers.mrmaier.com/'], ['Source on GitHub', 'https://github.com/Dronnn/numberConverter']],
+    },
+
+    // The store: an App Store look-alike, drawn by js/store.js. Items with `id` take the rest from the app above.
+    store: {
+      name: 'Andrew’s Store', label: 'My Store', icon: 'images/apps/store.svg', meta: 'My apps for iPhone, iPad and Mac', color: '#0a84ff',
+      text: 'NotchPrompter, AI Usage Monitor, mdPreviewMini',
+      site: 'https://store.mrmaier.com/',
+      ios: [
+        { id: 'mimodays', tagline: 'A private photo and video diary', category: 'Lifestyle', works: 'iPhone, iPad', requires: 'iOS 18' },
+        { id: 'emotionalcam', tagline: 'A camera for video greetings', category: 'Photo and Video', works: 'iPhone', requires: 'iOS 18' },
+        { id: 'flipabulary', tagline: 'An offline vocabulary notebook', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 18' },
+        { id: 'textstufe', tagline: 'How hard is this German text?', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 17' },
+        { id: 'numbersystems', tagline: 'Convert and calculate in any base', category: 'Education', works: 'iPhone, iPad', requires: 'iOS 18' },
+      ],
+      mac: [
+        {
+          id: 'notchprompter', tagline: 'Your script, right next to the camera', category: 'Video', works: 'Mac', requires: 'macOS 14',
+          text: 'A teleprompter that lives in and around the MacBook notch. You read your script and keep natural eye contact with the lens: in recordings, meetings, demos and lectures. Scripts stay on your Mac.',
+          points: ['Follows your voice: scrolls while you speak, waits when you pause', 'Fixed-speed scrolling with countdown and hover to pause', 'Global hotkeys that work from any app', 'Works on Macs without a notch too'],
+        },
+        {
+          id: 'ai-usage-monitor', name: 'AI Usage Monitor', icon: 'images/apps/ai-usage-monitor.png', tagline: 'See what is left of your AI plans', category: 'Developer Tools', works: 'Mac', requires: 'macOS 15',
+          text: 'A menu bar app that shows how much of your AI subscriptions is left and when each limit resets. It supports Codex, Claude Code, Grok Build and OpenCode Go, with several accounts for each.',
+          points: ['All limits in one window, with exact reset times', 'Desktop widgets in four sizes', 'Usage history for every account', 'No server and no analytics'],
+        },
+        {
+          id: 'mdpreviewmini', name: 'mdPreviewMini', icon: 'images/apps/mdpreviewmini.svg', tagline: 'A tiny Markdown viewer and editor', category: 'Productivity', works: 'Mac', requires: 'macOS 27.3',
+          text: 'Opens a Markdown file, shows it formatted, and gets out of the way. Press Command-E to edit the same text in place. Changes are saved as you type.',
+          points: ['One window, one text, two modes', 'Tables, task lists, quotes and code', 'Saves by itself, without dialogs', 'Reloads when another app changes the file'],
+        },
+      ],
     },
 
     // Client work
@@ -106,6 +137,11 @@
       text: 'A CRM for private tutors: schedule, homework, payments and a separate account for every family.',
       points: ['Weekly series, cancellations and online booking', 'Charges, payments and debts in one journal', 'Parents and students see only what the tutor allows'],
       links: [['Open tutorframe.net', 'https://tutorframe.net/']],
+    },
+    numbersweb: {
+      name: 'Number Converter', label: 'Numbers', icon: 'images/apps/numbersweb.png', meta: 'Own web app', color: '#4a55a8',
+      text: 'Number Systems Lab in the browser: convert numbers between any bases from 2 to 36, calculate across bases and practice with quizzes.',
+      links: [['Open the converter', 'https://numbers.mrmaier.com/']],
     },
     lesenberg: {
       name: 'Lesenberg', bg: ['#e0a84a', '#9a5a1c'], meta: 'Website · EN, RU', color: '#93581d',
@@ -347,9 +383,9 @@
       'Command-line client for the T-Invest API with predictable JSON output.'),
 
     // Folders
-    work: { name: 'More work', folder: ['megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
+    work: { name: 'More work', folder: ['cocoonweaver', 'megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
     social: { name: 'Social', folder: ['linkedin', 'telegram', 'x', 'facebook', 'instagram', 'threads', 'github', 'mail', 'call'] },
-    web: { name: 'Websites', folder: ['tutorframe', 'lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
+    web: { name: 'Websites', folder: ['tutorframe', 'numbersweb', 'lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
   };
 
   window.SITE = {
@@ -357,7 +393,7 @@
     home: [
       'experience', 'skills', 'education', 'cv',
       'mimodays', 'emotionalcam', 'flipabulary', 'textstufe',
-      'numbersystems', 'offlineday', 'cocoonweaver', 'alfabank',
+      'numbersystems', 'store', 'offlineday', 'alfabank',
       'reviews', 'work', 'web', 'social',
     ],
     projects: [

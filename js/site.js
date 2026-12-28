@@ -20,6 +20,7 @@
       ? `<a class="tile" href="${a.url}" target="_blank" rel="noopener">${inner}</a>`
       : `<button class="tile" data-open="${id}" aria-label="${a.name}">${inner}</button>`;
   };
+  const store = window.Store(sheet, iconHTML);
   const heatmap = (weeks) => {
     const { levels, from } = window.GITHUB;
     const pad = new Date(from + 'T00:00:00Z').getUTCDay();
@@ -236,7 +237,9 @@
     history.replaceState(null, '', `#${id}`);
     sheet.getAnimations().forEach((x) => x.cancel());
     Object.assign(state, { opener, art: opener.querySelector('.icon, .widget'), closing: false });
-    sheet.innerHTML = sheetHTML(a);
+    sheet.classList.toggle('store', id === 'store');
+    sheet.innerHTML = id === 'store' ? store.html() : sheetHTML(a);
+    if (id === 'store') store.start();
     // With two panes the app opens across from its icon.
     const at = local(opener);
     sheet.dataset.side = wide() && homeEl.contains(opener) && at.x + at.w / 2 > screen.offsetWidth / 2 ? 'left' : 'right';
