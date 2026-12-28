@@ -383,9 +383,9 @@
       'Command-line client for the T-Invest API with predictable JSON output.'),
 
     // Folders
-    work: { name: 'More work', folder: ['cocoonweaver', 'megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
+    work: { name: 'More work', folder: ['alfabank', 'cocoonweaver', 'megafon', 'mirror', 'weather', 'finadvisor', 'teletv'] },
     social: { name: 'Social', folder: ['linkedin', 'telegram', 'x', 'facebook', 'instagram', 'threads', 'github', 'mail', 'call'] },
-    web: { name: 'Websites', folder: ['tutorframe', 'numbersweb', 'lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
+    web: { name: 'Websites', folder: ['numbersweb', 'lesenberg', 'aibook', 'armenian', 'german', 'clock', 'dev'] },
   };
 
   window.SITE = {
@@ -393,7 +393,7 @@
     home: [
       'experience', 'skills', 'education', 'cv',
       'mimodays', 'emotionalcam', 'flipabulary', 'textstufe',
-      'numbersystems', 'store', 'offlineday', 'alfabank',
+      'numbersystems', 'store', 'offlineday', 'tutorframe',
       'reviews', 'work', 'web', 'social',
     ],
     projects: [
